@@ -44,7 +44,8 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(widget.leadingIcon, color: black),
+                if (widget.leadingIcon != null)
+                  Icon(widget.leadingIcon, color: black),
                 Gap(dimension8),
                 Text(
                   widget.text,

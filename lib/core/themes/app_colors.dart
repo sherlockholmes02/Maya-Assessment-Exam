@@ -11,3 +11,7 @@ Color errorBackground = const Color(0xFF3B191B);
 Color error = const Color(0xFFF86164);
 Color errorBorder = const Color(0xFF9E0712);
 Color secondaryButtonColor = const Color(0xFF18181A);
+Color success = const Color(0xFF00D492);
+Color successAccent = const Color(0xFF142F28);
+Color errorIconColor = const Color(0xFFFF6467);
+Color errorAccent = const Color(0xFF352023);

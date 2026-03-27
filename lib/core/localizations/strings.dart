@@ -24,4 +24,16 @@ class Strings {
   static const String viewTransactions = "View Transactions";
   static const String recentActivity = "Recent Activity";
   static const String lastTransaction = "Last transaction";
+  static const String availableBalance = "Available Balance";
+  static const String amountToSend = "Amount to Send";
+  static const String hintAmount = "0.00";
+  static const String pesoSign = "₱";
+  static const String enterTheAmountInPHP = "Enter the amount in PHP";
+  static const String submit = "Submit";
+  static const String transactionSuccessful = "Transaction Successful!";
+  static const String youSuccessfullySent = "You've successfully sent ₱";
+  static const String backToDashboard = "Back to Dashboard";
+  static const String transactionFailed = "Transaction Failed";
+  static const String pleaseEnterAValidAmount = "Please enter a valid amount";
+  static const String tryAgain = "Try Again";
 }

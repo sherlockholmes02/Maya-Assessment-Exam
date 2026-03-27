@@ -18,7 +18,9 @@ class AppHeader extends StatelessWidget {
         Gap(dimension12),
         Expanded(child: titleWidget ?? SizedBox.shrink()),
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            // TODO: Implement logout function here
+          },
           icon: Icon(Icons.logout, color: gray),
         ),
       ],
