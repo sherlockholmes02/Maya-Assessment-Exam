@@ -1,0 +1,10 @@
+const double dimension2 = 2;
+const double dimension8 = 8;
+const double dimension12 = 12;
+const double dimension14 = 14;
+const double dimension16 = 16;
+const double dimension20 = 20;
+const double dimension24 = 24;
+const double dimension28 = 28;
+const double dimension32 = 32;
+const double dimension70 = 70;
