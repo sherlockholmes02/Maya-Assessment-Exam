@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_themes.dart';
-import 'package:maya_assessment_exam/presentation/login_page.dart';
+import 'package:maya_assessment_exam/presentation/dashboard_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: Strings.appName,
       theme: appTheme,
-      home: const LoginPage(),
+      home: const DashboardPage(),
     );
   }
 }

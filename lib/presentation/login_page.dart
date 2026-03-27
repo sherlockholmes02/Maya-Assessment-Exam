@@ -98,8 +98,9 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(
                   width: double.maxFinite,
                   child: PrimaryButton(
+                    text: Strings.signIn,
                     isLoading: _isSuccessfulLogin,
-                    onChanged: () {
+                    onPressed: () {
                       // TODO: Implement connection to repository
                       String username = usernameTextEditingController.text;
                       String password = passwordTextEditingController.text;

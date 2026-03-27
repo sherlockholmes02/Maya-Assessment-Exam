@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:maya_assessment_exam/core/themes/app_colors.dart';
+import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
+
+class SecondaryButton extends StatefulWidget {
+  final void Function()? onPressed;
+  final bool isLoading;
+  final String text;
+  final IconData? leadingIcon;
+
+  const SecondaryButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+    this.isLoading = false,
+    this.leadingIcon,
+  });
+
+  @override
+  State<SecondaryButton> createState() => _SecondaryButtonState();
+}
+
+class _SecondaryButtonState extends State<SecondaryButton> {
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: widget.isLoading ? null : widget.onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: secondaryButtonColor,
+        disabledBackgroundColor: secondaryButtonColor,
+        padding: const EdgeInsets.symmetric(vertical: dimension16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(dimension16),
+        ),
+      ),
+      child: widget.isLoading
+          ? SizedBox(
+              height: dimension16,
+              width: dimension16,
+              child: CircularProgressIndicator(color: white),
+            )
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(widget.leadingIcon, color: white),
+                Gap(dimension8),
+                Text(
+                  widget.text,
+                  style: TextStyle(
+                    fontSize: dimension16,
+                    color: white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
