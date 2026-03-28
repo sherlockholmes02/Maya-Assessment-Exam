@@ -1,6 +1,6 @@
 import 'package:either_dart/either.dart';
 import 'package:maya_assessment_exam/core/database/app_database.dart';
-import 'package:maya_assessment_exam/core/database/daos/users_dao.dart';
+import 'package:maya_assessment_exam/core/database/daos/user/users_dao.dart';
 import 'package:maya_assessment_exam/core/di/di_core.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/domain/entities/failure/failure.dart';

@@ -27,6 +27,8 @@ class TransactionHistoryPage extends StatelessWidget {
     return BlocProvider(
       create: (context) => TransactionHistoryBloc(
         getTransactionsUseCase: getIt<GetTransactionsUseCase>(),
+        saveTransactionsUseCase: getIt<SaveTransactionsUseCase>(),
+        getLocalTransactionsUseCase: getIt<GetLocalTransactionsUseCase>(),
       ),
       child: TransactionHistoryView(),
     );

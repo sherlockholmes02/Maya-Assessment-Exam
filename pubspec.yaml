@@ -51,6 +51,8 @@ dependencies:
   logger: ^2.7.0
   random_date: ^0.0.7
   intl: ^0.20.2
+  internet_connection_checker_plus: ^2.9.1+2
+  connectivity_plus: ^7.0.0
 
 dev_dependencies:
   flutter_test:

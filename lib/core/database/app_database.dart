@@ -2,13 +2,17 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:maya_assessment_exam/core/database/daos/users_dao.dart';
+import 'package:maya_assessment_exam/core/database/daos/transaction/transaction_dao.dart';
+import 'package:maya_assessment_exam/core/database/daos/user/users_dao.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [UsersTable], daos: [UserDao])
+@DriftDatabase(
+  tables: [UsersTable, TransactionsTable],
+  daos: [UserDao, TransactionDao],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -30,4 +34,19 @@ class UsersTable extends Table {
   TextColumn? get name => text()();
 
   RealColumn get balance => real()();
+}
+
+class TransactionsTable extends Table {
+  RealColumn get id => real()();
+
+  TextColumn get activity => text()();
+
+  BoolColumn? get completed => boolean()();
+
+  RealColumn get amount => real()();
+
+  TextColumn get date => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }

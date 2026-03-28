@@ -6,6 +6,7 @@ part 'transaction.g.dart';
 @freezed
 class Transaction with _$Transaction {
   const factory Transaction({
+    required double id,
     required String activity,
     required bool completed,
     required double amount,

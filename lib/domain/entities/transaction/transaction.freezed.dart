@@ -21,6 +21,7 @@ Transaction _$TransactionFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Transaction {
+  double get id => throw _privateConstructorUsedError;
   String get activity => throw _privateConstructorUsedError;
   bool get completed => throw _privateConstructorUsedError;
   double get amount => throw _privateConstructorUsedError;
@@ -43,7 +44,13 @@ abstract class $TransactionCopyWith<$Res> {
     $Res Function(Transaction) then,
   ) = _$TransactionCopyWithImpl<$Res, Transaction>;
   @useResult
-  $Res call({String activity, bool completed, double amount, String date});
+  $Res call({
+    double id,
+    String activity,
+    bool completed,
+    double amount,
+    String date,
+  });
 }
 
 /// @nodoc
@@ -61,6 +68,7 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
     Object? activity = null,
     Object? completed = null,
     Object? amount = null,
@@ -68,6 +76,10 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
   }) {
     return _then(
       _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as double,
             activity: null == activity
                 ? _value.activity
                 : activity // ignore: cast_nullable_to_non_nullable
@@ -99,7 +111,13 @@ abstract class _$$TransactionImplCopyWith<$Res>
   ) = __$$TransactionImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String activity, bool completed, double amount, String date});
+  $Res call({
+    double id,
+    String activity,
+    bool completed,
+    double amount,
+    String date,
+  });
 }
 
 /// @nodoc
@@ -116,6 +134,7 @@ class __$$TransactionImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
     Object? activity = null,
     Object? completed = null,
     Object? amount = null,
@@ -123,6 +142,10 @@ class __$$TransactionImplCopyWithImpl<$Res>
   }) {
     return _then(
       _$TransactionImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as double,
         activity: null == activity
             ? _value.activity
             : activity // ignore: cast_nullable_to_non_nullable
@@ -148,6 +171,7 @@ class __$$TransactionImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TransactionImpl implements _Transaction {
   const _$TransactionImpl({
+    required this.id,
     required this.activity,
     required this.completed,
     required this.amount,
@@ -157,6 +181,8 @@ class _$TransactionImpl implements _Transaction {
   factory _$TransactionImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionImplFromJson(json);
 
+  @override
+  final double id;
   @override
   final String activity;
   @override
@@ -168,7 +194,7 @@ class _$TransactionImpl implements _Transaction {
 
   @override
   String toString() {
-    return 'Transaction(activity: $activity, completed: $completed, amount: $amount, date: $date)';
+    return 'Transaction(id: $id, activity: $activity, completed: $completed, amount: $amount, date: $date)';
   }
 
   @override
@@ -176,6 +202,7 @@ class _$TransactionImpl implements _Transaction {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TransactionImpl &&
+            (identical(other.id, id) || other.id == id) &&
             (identical(other.activity, activity) ||
                 other.activity == activity) &&
             (identical(other.completed, completed) ||
@@ -187,7 +214,7 @@ class _$TransactionImpl implements _Transaction {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, activity, completed, amount, date);
+      Object.hash(runtimeType, id, activity, completed, amount, date);
 
   /// Create a copy of Transaction
   /// with the given fields replaced by the non-null parameter values.
@@ -205,6 +232,7 @@ class _$TransactionImpl implements _Transaction {
 
 abstract class _Transaction implements Transaction {
   const factory _Transaction({
+    required final double id,
     required final String activity,
     required final bool completed,
     required final double amount,
@@ -214,6 +242,8 @@ abstract class _Transaction implements Transaction {
   factory _Transaction.fromJson(Map<String, dynamic> json) =
       _$TransactionImpl.fromJson;
 
+  @override
+  double get id;
   @override
   String get activity;
   @override

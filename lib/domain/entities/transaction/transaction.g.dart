@@ -8,6 +8,7 @@ part of 'transaction.dart';
 
 _$TransactionImpl _$$TransactionImplFromJson(Map<String, dynamic> json) =>
     _$TransactionImpl(
+      id: (json['id'] as num).toDouble(),
       activity: json['activity'] as String,
       completed: json['completed'] as bool,
       amount: (json['amount'] as num).toDouble(),
@@ -16,6 +17,7 @@ _$TransactionImpl _$$TransactionImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$TransactionImplToJson(_$TransactionImpl instance) =>
     <String, dynamic>{
+      'id': instance.id,
       'activity': instance.activity,
       'completed': instance.completed,
       'amount': instance.amount,

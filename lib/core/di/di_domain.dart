@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
-import 'package:maya_assessment_exam/core/database/daos/users_dao.dart';
+import 'package:maya_assessment_exam/core/database/daos/transaction/transaction_dao.dart';
+import 'package:maya_assessment_exam/core/database/daos/user/users_dao.dart';
 import 'package:maya_assessment_exam/data/repositories/transaction_repository_impl.dart';
 import 'package:maya_assessment_exam/data/repositories/user_repository_impl.dart';
 import 'package:maya_assessment_exam/domain/repositories/transaction_repository.dart';
@@ -30,6 +31,13 @@ Future<void> diDomainSetup() async {
     ..registerLazySingleton<GetTransactionsUseCase>(
       () => GetTransactionsUseCase(repository: getIt()),
     )
+    ..registerLazySingleton<SaveTransactionsUseCase>(
+      () => SaveTransactionsUseCase(repository: getIt()),
+    )
+    ..registerLazySingleton<GetLocalTransactionsUseCase>(
+      () => GetLocalTransactionsUseCase(repository: getIt()),
+    )
     //DAOs
+    ..registerLazySingleton<TransactionDao>(() => TransactionDao(getIt()))
     ..registerLazySingleton<UserDao>(() => UserDao(getIt()));
 }

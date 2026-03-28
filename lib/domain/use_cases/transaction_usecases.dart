@@ -29,6 +29,7 @@ class GetTransactionsUseCase extends UseCaseNoParam<List<Transaction>> {
         List<Transaction> transactions =
             todos.map((todo) {
               return Transaction(
+                id: todo.id ?? 0,
                 activity: todo.title ?? '',
                 completed: todo.completed == true,
                 amount: todo.id ?? 0.0,
@@ -45,5 +46,82 @@ class GetTransactionsUseCase extends UseCaseNoParam<List<Transaction>> {
         return Right(transactions);
       },
     );
+  }
+}
+
+class SaveTransactionsUseCase
+    extends UseCase<List<Transaction>, List<Transaction>> {
+  final TransactionRepository repository;
+
+  SaveTransactionsUseCase({required this.repository});
+
+  @override
+  Future<Either<Failure, List<Transaction>>> execute(
+    List<Transaction> transactions,
+  ) async {
+    return await repository
+        .insertTransactions(transactions)
+        .fold(
+          (left) {
+            return Left(Failure(message: left.message));
+          },
+          (transactionTableData) {
+            List<Transaction> transactions = transactionTableData.map((
+              transaction,
+            ) {
+              return Transaction(
+                id: transaction.id,
+                activity: transaction.activity,
+                completed: transaction.completed,
+                amount: transaction.amount,
+                date: transaction.date,
+              );
+            }).toList();
+            return Right(transactions);
+          },
+        );
+  }
+}
+
+class GetLocalTransactionsUseCase extends UseCaseNoParam<List<Transaction>> {
+  final TransactionRepository repository;
+
+  GetLocalTransactionsUseCase({required this.repository});
+
+  @override
+  Future<Either<Failure, List<Transaction>>> execute() async {
+    return await repository.getTransactions().fold(
+      (left) {
+        return Left(Failure(message: left.message));
+      },
+      (transactionsTableData) {
+        if (transactionsTableData.isEmpty) {
+          return Left(Failure(message: Strings.transactionsEmpty));
+        }
+
+        final transactions = transactionsTableData.map((transaction) {
+          return Transaction(
+            id: transaction.id,
+            activity: transaction.activity,
+            completed: transaction.completed,
+            amount: transaction.amount,
+            date: transaction.date,
+          );
+        }).toList();
+
+        return Right(transactions);
+      },
+    );
+  }
+}
+
+class DeleteTransactionsUseCase extends UseCaseNoParam<bool> {
+  final TransactionRepository repository;
+
+  DeleteTransactionsUseCase({required this.repository});
+
+  @override
+  Future<Either<Failure, bool>> execute() async {
+    return await repository.clearTransactions();
   }
 }
