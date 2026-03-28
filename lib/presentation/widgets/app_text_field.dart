@@ -56,10 +56,15 @@ class _AppTextFieldState extends State<AppTextField> {
           style: TextStyle(color: white, fontSize: widget.fontSize),
           inputFormatters: widget.textInputFormatters,
           decoration: InputDecoration(
-            prefixIcon: Padding(
-              padding: EdgeInsets.only(left: dimension16, top: dimension4),
-              child: widget.prefixIcon,
-            ),
+            prefixIcon: widget.prefixIcon != null
+                ? Padding(
+                    padding: EdgeInsets.only(
+                      left: dimension16,
+                      top: dimension4,
+                    ),
+                    child: widget.prefixIcon,
+                  )
+                : null,
             hintText: widget.hint,
             hintStyle: TextStyle(color: gray),
             filled: true,

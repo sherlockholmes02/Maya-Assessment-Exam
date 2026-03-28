@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
@@ -9,14 +10,14 @@ import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';
 import 'package:maya_assessment_exam/presentation/widgets/transaction_card.dart';
 
-class TransactionHistory extends StatefulWidget {
-  const TransactionHistory({super.key});
+class TransactionHistoryPage extends StatefulWidget {
+  const TransactionHistoryPage({super.key});
 
   @override
-  State<TransactionHistory> createState() => _TransactionHistoryState();
+  State<TransactionHistoryPage> createState() => _TransactionHistoryPageState();
 }
 
-class _TransactionHistoryState extends State<TransactionHistory> {
+class _TransactionHistoryPageState extends State<TransactionHistoryPage> {
   // TODO: update when API is available
   final transactions = List.generate(
     10,
@@ -39,7 +40,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             AppHeader(
               navigationWidget: IconButton(
                 onPressed: () {
-                  // TODO: Implement back button
+                  context.pop();
                 },
                 icon: Icon(Icons.arrow_back, color: gray),
               ),

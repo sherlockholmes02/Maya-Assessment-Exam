@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
@@ -105,14 +107,18 @@ class _DashboardPageState extends State<DashboardPage> {
               PrimaryButton(
                 text: Strings.sendMoney,
                 leadingIcon: Icons.send_rounded,
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed(ROUTES.sendMoney.screenName);
+                },
               ),
               Gap(dimension8),
               // Send Money Button
               SecondaryButton(
                 leadingIcon: Icons.history,
                 text: Strings.viewTransactions,
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed(ROUTES.transactionHistory.screenName);
+                },
               ),
 
               Gap(dimension24),

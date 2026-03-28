@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
@@ -16,8 +18,12 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  TextEditingController usernameTextEditingController = TextEditingController();
-  TextEditingController passwordTextEditingController = TextEditingController();
+  TextEditingController usernameTextEditingController = TextEditingController(
+    text: "davedecastro",
+  );
+  TextEditingController passwordTextEditingController = TextEditingController(
+    text: "Password123",
+  );
 
   String? _errorText;
   bool _isSuccessfulLogin = false;
@@ -112,6 +118,7 @@ class _LoginPageState extends State<LoginPage> {
                           _errorText = Strings.loginErrorFields;
                         } else {
                           _isSuccessfulLogin = true;
+                          context.goNamed(ROUTES.dashboard.screenName);
                         }
                       });
                     },

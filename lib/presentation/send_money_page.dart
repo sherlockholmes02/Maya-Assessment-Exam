@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
@@ -34,6 +35,7 @@ class _SendMoneyPageState extends State<SendMoneyPage> {
                 navigationWidget: IconButton(
                   onPressed: () {
                     // TODO: Implement back button
+                    context.pop();
                   },
                   icon: Icon(Icons.arrow_back, color: gray),
                 ),
