@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
 

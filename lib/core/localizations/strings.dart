@@ -24,6 +24,8 @@ class Strings {
   static const String viewTransactions = "View Transactions";
   static const String recentActivity = "Recent Activity";
   static const String lastTransaction = "Last transaction";
+
+  // Send Money
   static const String availableBalance = "Available Balance";
   static const String amountToSend = "Amount to Send";
   static const String hintAmount = "0.00";
@@ -36,4 +38,12 @@ class Strings {
   static const String transactionFailed = "Transaction Failed";
   static const String pleaseEnterAValidAmount = "Please enter a valid amount";
   static const String tryAgain = "Try Again";
+
+  // Transaction History
+  static const String transactionHistory = "Transaction History";
+  static const String summary = "Summary";
+  static const String totalTransactions = "Total Transactions";
+  static const String totalSent = "Total sent";
+  static const String completed = "Completed";
+  static const String failed = "Failed";
 }
