@@ -46,7 +46,11 @@ dependencies:
   sqlite3: ^2.4.7
   path_provider: ^2.1.5
   path: ^1.9.0
-  
+  http: ^1.6.0
+  dio: ^5.9.2
+  logger: ^2.7.0
+  random_date: ^0.0.7
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

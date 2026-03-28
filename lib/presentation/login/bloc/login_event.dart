@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:maya_assessment_exam/data/models/login_param.dart';
+import 'package:maya_assessment_exam/data/models/login_param/login_param.dart';
 
 @immutable
 sealed class LoginEvent {}

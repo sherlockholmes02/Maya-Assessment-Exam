@@ -46,4 +46,7 @@ class Strings {
   static const String totalSent = "Total sent";
   static const String completed = "Completed";
   static const String failed = "Failed";
+  static const String unknownError = "Unknown Error";
+  static const String transactionsEmpty = "Transactions is Empty";
+  static const String sendMoneyNow = "Send Money Now";
 }

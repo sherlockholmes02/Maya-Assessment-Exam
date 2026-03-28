@@ -70,13 +70,11 @@ class TransactionCard extends StatelessWidget {
               ],
             ),
           ),
+          Gap(dimension12),
           // Amount
           Text(
             "-₱${transaction.amount.toStringAsFixed(2)}",
-            style: TextStyle(
-              color: transaction.completed ? primaryColorAccent : error,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: error, fontWeight: FontWeight.bold),
           ),
         ],
       ),

@@ -7,7 +7,7 @@ import 'package:maya_assessment_exam/core/di/di_core.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
-import 'package:maya_assessment_exam/data/models/login_param.dart';
+import 'package:maya_assessment_exam/data/models/login_param/login_param.dart';
 import 'package:maya_assessment_exam/domain/use_cases/login_usecases.dart';
 import 'package:maya_assessment_exam/domain/use_cases/users_usecases.dart';
 import 'package:maya_assessment_exam/presentation/login/bloc/login_bloc.dart';

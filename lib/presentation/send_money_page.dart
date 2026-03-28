@@ -9,6 +9,7 @@ import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_text_field.dart';
+import 'package:maya_assessment_exam/presentation/widgets/encircled_icon.dart';
 import 'package:maya_assessment_exam/presentation/widgets/primary_button.dart';
 
 class SendMoneyPage extends StatefulWidget {
@@ -161,18 +162,10 @@ class _SendMoneyPageState extends State<SendMoneyPage> {
               Gap(dimension24),
 
               // Icon circle
-              Container(
-                width: dimension80,
-                height: dimension80,
-                decoration: BoxDecoration(
-                  color: isSuccess ? success : errorAccent,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isSuccess ? Icons.check : Icons.cancel_outlined,
-                  color: isSuccess ? successAccent : errorIconColor,
-                  size: dimension40,
-                ),
+              EncircledIcon(
+                backgroundColor: isSuccess ? success : errorAccent,
+                icon: isSuccess ? Icons.check : Icons.cancel_outlined,
+                iconColor: isSuccess ? successAccent : errorIconColor,
               ),
 
               Gap(dimension20),
