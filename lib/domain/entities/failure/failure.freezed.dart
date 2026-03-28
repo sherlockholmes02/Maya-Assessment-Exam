@@ -22,7 +22,7 @@ Failure _$FailureFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Failure {
   String get message => throw _privateConstructorUsedError;
-  int get responseCode => throw _privateConstructorUsedError;
+  int? get responseCode => throw _privateConstructorUsedError;
 
   /// Serializes this Failure to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,7 +38,7 @@ abstract class $FailureCopyWith<$Res> {
   factory $FailureCopyWith(Failure value, $Res Function(Failure) then) =
       _$FailureCopyWithImpl<$Res, Failure>;
   @useResult
-  $Res call({String message, int responseCode});
+  $Res call({String message, int? responseCode});
 }
 
 /// @nodoc
@@ -55,17 +55,17 @@ class _$FailureCopyWithImpl<$Res, $Val extends Failure>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? message = null, Object? responseCode = null}) {
+  $Res call({Object? message = null, Object? responseCode = freezed}) {
     return _then(
       _value.copyWith(
             message: null == message
                 ? _value.message
                 : message // ignore: cast_nullable_to_non_nullable
                       as String,
-            responseCode: null == responseCode
+            responseCode: freezed == responseCode
                 ? _value.responseCode
                 : responseCode // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
           )
           as $Val,
     );
@@ -80,7 +80,7 @@ abstract class _$$FailureImplCopyWith<$Res> implements $FailureCopyWith<$Res> {
   ) = __$$FailureImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String message, int responseCode});
+  $Res call({String message, int? responseCode});
 }
 
 /// @nodoc
@@ -96,17 +96,17 @@ class __$$FailureImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? message = null, Object? responseCode = null}) {
+  $Res call({Object? message = null, Object? responseCode = freezed}) {
     return _then(
       _$FailureImpl(
         message: null == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
                   as String,
-        responseCode: null == responseCode
+        responseCode: freezed == responseCode
             ? _value.responseCode
             : responseCode // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
       ),
     );
   }
@@ -115,7 +115,7 @@ class __$$FailureImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$FailureImpl implements _Failure {
-  const _$FailureImpl({required this.message, required this.responseCode});
+  const _$FailureImpl({required this.message, this.responseCode});
 
   factory _$FailureImpl.fromJson(Map<String, dynamic> json) =>
       _$$FailureImplFromJson(json);
@@ -123,7 +123,7 @@ class _$FailureImpl implements _Failure {
   @override
   final String message;
   @override
-  final int responseCode;
+  final int? responseCode;
 
   @override
   String toString() {
@@ -161,7 +161,7 @@ class _$FailureImpl implements _Failure {
 abstract class _Failure implements Failure {
   const factory _Failure({
     required final String message,
-    required final int responseCode,
+    final int? responseCode,
   }) = _$FailureImpl;
 
   factory _Failure.fromJson(Map<String, dynamic> json) = _$FailureImpl.fromJson;
@@ -169,7 +169,7 @@ abstract class _Failure implements Failure {
   @override
   String get message;
   @override
-  int get responseCode;
+  int? get responseCode;
 
   /// Create a copy of Failure
   /// with the given fields replaced by the non-null parameter values.

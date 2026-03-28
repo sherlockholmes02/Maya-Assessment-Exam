@@ -9,7 +9,7 @@ part of 'failure.dart';
 _$FailureImpl _$$FailureImplFromJson(Map<String, dynamic> json) =>
     _$FailureImpl(
       message: json['message'] as String,
-      responseCode: (json['responseCode'] as num).toInt(),
+      responseCode: (json['responseCode'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$FailureImplToJson(_$FailureImpl instance) =>

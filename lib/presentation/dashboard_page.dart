@@ -5,6 +5,7 @@ import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
+import 'package:maya_assessment_exam/domain/entities/user/user_entity.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';
@@ -12,7 +13,8 @@ import 'package:maya_assessment_exam/presentation/widgets/primary_button.dart';
 import 'package:maya_assessment_exam/presentation/widgets/secondary_button.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  final User user;
+  const DashboardPage({super.key, required this.user});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -47,8 +49,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     Text(Strings.welcomeBack, style: TextStyle(color: gray)),
                     Gap(dimension2),
                     Text(
-                      // TODO: update with api data
-                      "Dave",
+                      widget.user.name,
                       style: TextStyle(
                         color: white,
                         fontWeight: FontWeight.bold,
@@ -69,7 +70,10 @@ class _DashboardPageState extends State<DashboardPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Wallet Balance", style: TextStyle(color: gray)),
+                        Text(
+                          Strings.walletBalance,
+                          style: TextStyle(color: gray),
+                        ),
                         IconButton(
                           icon: Icon(
                             _hideBalance
@@ -88,7 +92,9 @@ class _DashboardPageState extends State<DashboardPage> {
                     Gap(dimension8),
                     Text(
                       // TODO: update with api data
-                      _hideBalance ? "₱*****" : "₱350.00",
+                      _hideBalance
+                          ? "₱*****"
+                          : "₱${widget.user.balance.toStringAsFixed(2)}",
                       style: TextStyle(
                         fontSize: dimension32,
                         fontWeight: FontWeight.bold,
@@ -143,7 +149,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Last transaction",
+                                Strings.lastTransaction,
                                 style: TextStyle(
                                   color: white,
                                   fontWeight: FontWeight.bold,
@@ -155,8 +161,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             ],
                           ),
                           Text(
-                            // TODO: update with api data
-                            "-₱50.00",
+                            widget.user.balance.toStringAsFixed(2),
                             style: TextStyle(
                               color: primaryColorAccent,
                               fontWeight: FontWeight.bold,

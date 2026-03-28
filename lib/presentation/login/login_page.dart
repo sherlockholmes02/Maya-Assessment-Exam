@@ -9,6 +9,7 @@ import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
 import 'package:maya_assessment_exam/data/models/login_param.dart';
 import 'package:maya_assessment_exam/domain/use_cases/login_usecases.dart';
+import 'package:maya_assessment_exam/domain/use_cases/users_usecases.dart';
 import 'package:maya_assessment_exam/presentation/login/bloc/login_bloc.dart';
 import 'package:maya_assessment_exam/presentation/login/bloc/login_event.dart';
 import 'package:maya_assessment_exam/presentation/login/bloc/login_state.dart';
@@ -23,7 +24,11 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => LoginBloc(loginUsecase: getIt<LoginUsecase>()),
+      create: (context) => LoginBloc(
+        loginUsecase: getIt<LoginUsecase>(),
+        saveUserUseCase: getIt<SaveUserUseCase>(),
+        getUserUseCase: getIt<GetUserUseCase>(),
+      ),
       child: const LoginView(),
     );
   }
@@ -38,20 +43,26 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   TextEditingController usernameTextEditingController = TextEditingController(
-    text: "",
+    text: "davedecastro",
   );
   TextEditingController passwordTextEditingController = TextEditingController(
-    text: "",
+    text: "Password123",
   );
 
   String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<LoginBloc>().add(GetUserRequested());
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<LoginBloc, LoginState>(
       listener: (context, state) {
         if (state is LoginSuccess) {
-          context.goNamed(ROUTES.dashboard.screenName);
+          context.goNamed(ROUTES.dashboard.screenName, extra: state.user);
         }
 
         if (state is LoginLoading) {

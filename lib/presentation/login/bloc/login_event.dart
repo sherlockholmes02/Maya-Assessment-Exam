@@ -9,3 +9,7 @@ final class LoginRequested extends LoginEvent {
 
   LoginRequested({required this.loginParam});
 }
+
+final class GetUserRequested extends LoginEvent {
+  GetUserRequested();
+}
