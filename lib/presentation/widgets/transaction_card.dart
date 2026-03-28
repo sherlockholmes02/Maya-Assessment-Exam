@@ -3,7 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
-import 'package:maya_assessment_exam/domain/entities/transaction.dart';
+import 'package:maya_assessment_exam/domain/entities/transaction/transaction.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
 
 class TransactionCard extends StatelessWidget {

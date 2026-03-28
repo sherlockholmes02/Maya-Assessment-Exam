@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
-import 'package:maya_assessment_exam/domain/entities/transaction.dart';
+import 'package:maya_assessment_exam/domain/entities/transaction/transaction.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';

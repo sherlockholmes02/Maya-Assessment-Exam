@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
 
@@ -19,7 +21,7 @@ class AppHeader extends StatelessWidget {
         Expanded(child: titleWidget ?? SizedBox.shrink()),
         IconButton(
           onPressed: () {
-            // TODO: Implement logout function here
+            context.goNamed(ROUTES.login.screenName);
           },
           icon: Icon(Icons.logout, color: gray),
         ),
