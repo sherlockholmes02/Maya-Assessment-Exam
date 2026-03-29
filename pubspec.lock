@@ -712,14 +712,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.0"
-  random_date:
+  random_datetime:
     dependency: "direct main"
     description:
-      name: random_date
-      sha256: "9d33bda9fc297a415d2861401157af1833f979429417246190cf84a4e7387346"
+      name: random_datetime
+      sha256: f017de9a45056f77f814f0c5719cf3276b9f693c6018ce2c28a98c3a555ebe3a
       url: "https://pub.dev"
     source: hosted
-    version: "0.0.7"
+    version: "1.0.4"
   recase:
     dependency: transitive
     description:

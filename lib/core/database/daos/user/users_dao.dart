@@ -18,6 +18,17 @@ class UserDao extends DatabaseAccessor<AppDatabase> with _$UserDaoMixin {
     );
   }
 
+  Future<void> updateUser(User user) {
+    // 'users' is the generated table instance
+    return update(usersTable).replace(
+      UsersTableData(
+        username: user.username,
+        name: user.name,
+        balance: user.balance,
+      ),
+    );
+  }
+
   Future<UsersTableData?> getUser() {
     return select(usersTable).getSingleOrNull();
   }

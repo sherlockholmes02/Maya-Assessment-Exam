@@ -9,6 +9,9 @@ abstract class TransactionRepository {
   Future<Either<Failure, List<TransactionsTableData>>> insertTransactions(
     List<Transaction> transactions,
   );
+  Future<Either<Failure, List<TransactionsTableData>>> insertTransaction(
+    Transaction transactions,
+  );
   Future<Either<Failure, List<TransactionsTableData>>> getTransactions();
   Future<Either<Failure, bool>> clearTransactions();
 }

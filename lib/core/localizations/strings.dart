@@ -38,6 +38,7 @@ class Strings {
   static const String transactionFailed = "Transaction Failed";
   static const String pleaseEnterAValidAmount = "Please enter a valid amount";
   static const String tryAgain = "Try Again";
+  static const String moneySent = "Money Sent";
 
   // Transaction History
   static const String transactionHistory = "Transaction History";

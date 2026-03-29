@@ -30,6 +30,32 @@ class SaveUserUseCase extends UseCase<User, User> {
   }
 }
 
+class UpdateUserUseCase extends UseCase<User, User> {
+  final UserRepository repository;
+
+  UpdateUserUseCase({required this.repository});
+
+  @override
+  Future<Either<Failure, User>> execute(User user) async {
+    return await repository
+        .updateUser(user)
+        .fold(
+          (left) {
+            return Left(Failure(message: left.message));
+          },
+          (userTableData) {
+            return Right(
+              User(
+                name: userTableData?.name ?? '',
+                username: userTableData?.username ?? '',
+                balance: userTableData?.balance ?? 0,
+              ),
+            );
+          },
+        );
+  }
+}
+
 class GetUserUseCase extends UseCaseNoParam<User?> {
   final UserRepository repository;
 

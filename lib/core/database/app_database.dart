@@ -34,6 +34,9 @@ class UsersTable extends Table {
   TextColumn? get name => text()();
 
   RealColumn get balance => real()();
+
+  @override
+  Set<Column> get primaryKey => {username};
 }
 
 class TransactionsTable extends Table {

@@ -74,4 +74,16 @@ class TransactionRepositoryImpl implements TransactionRepository {
       return Left(Failure(message: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, List<TransactionsTableData>>> insertTransaction(
+    Transaction transaction,
+  ) async {
+    try {
+      await _transactionDao.insert(transaction);
+      return Right(await _transactionDao.getTransactions());
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
 }

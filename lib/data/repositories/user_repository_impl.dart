@@ -50,4 +50,14 @@ class UserRepositoryImpl implements UserRepository {
       return Left(Failure(message: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, UsersTableData?>> updateUser(User user) async {
+    try {
+      await _userDao.updateUser(user);
+      return Right(await _userDao.getUser());
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
 }
