@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
@@ -92,7 +93,6 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                   AppHeader(
                     navigationWidget: IconButton(
                       onPressed: () {
-                        // TODO: Implement back button
                         context.pop();
                       },
                       icon: Icon(Icons.arrow_back, color: gray),
@@ -115,6 +115,44 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                       child: Center(
                         child: CircularProgressIndicator(
                           color: primaryColorAccent,
+                        ),
+                      ),
+                    )
+                  else if (state is GetUserFailure)
+                    SizedBox(
+                      width: double.maxFinite,
+                      child: AppCard(
+                        child: Column(
+                          children: [
+                            EncircledIcon(
+                              backgroundColor: errorAccent,
+                              icon: Icons.cancel_outlined,
+                              iconColor: errorIconColor,
+                            ),
+                            Gap(dimension24),
+                            Text(
+                              Strings.oops,
+                              style: TextStyle(
+                                fontSize: dimension32,
+                                color: white,
+                              ),
+                            ),
+                            Gap(dimension4),
+                            Text(
+                              state.error,
+                              style: TextStyle(
+                                fontSize: dimension16,
+                                color: gray,
+                              ),
+                            ),
+                            Gap(dimension24),
+                            PrimaryButton(
+                              text: Strings.backToDashboard,
+                              onPressed: () {
+                                context.pop();
+                              },
+                            ),
+                          ],
                         ),
                       ),
                     )
@@ -175,7 +213,27 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                             text: Strings.submit,
                             onPressed: () {
                               amount = amountTextEditingController.text;
+
+                              if (amount?.isEmpty == true) {
+                                _showResultBottomSheet.call(
+                                  context: context,
+                                  isSuccess: false,
+                                );
+                                return;
+                              }
+
                               if (user != null) {
+                                double amountCount = double.parse(
+                                  amount ?? '0.0',
+                                );
+                                if (amountCount == 0 ||
+                                    amountCount > user!.balance) {
+                                  _showResultBottomSheet.call(
+                                    context: context,
+                                    isSuccess: false,
+                                  );
+                                  return;
+                                }
                                 context.read<SendMoneyBloc>().add(
                                   SendMoneyRequested(
                                     user: user!,
@@ -279,7 +337,7 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                   onPressed: () {
                     if (isSuccess) {
                       context.pop();
-                      context.pop();
+                      context.pop(true);
                     } else {
                       context.pop();
                     }

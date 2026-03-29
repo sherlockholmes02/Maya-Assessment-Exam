@@ -61,7 +61,7 @@ class SendMoneyBloc extends Bloc<SendMoneyEvent, SendMoneyState> {
       final getTransactionsResult = await getLocalTransactionsUseCase.execute();
 
       if (getTransactionsResult.isLeft) {
-        emit(SendMoneyFailure(userResult.left.message));
+        emit(SendMoneyFailure(getTransactionsResult.left.message));
         return;
       }
 

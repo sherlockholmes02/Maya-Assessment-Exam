@@ -138,7 +138,9 @@ class GetLocalTransactionsUseCase extends UseCaseNoParam<List<Transaction>> {
       },
       (transactionsTableData) {
         if (transactionsTableData.isEmpty) {
-          return Left(Failure(message: Strings.transactionsEmpty));
+          return Left(
+            Failure(message: Strings.transactionsEmpty, responseCode: 204),
+          );
         }
 
         final transactions = transactionsTableData.map((transaction) {

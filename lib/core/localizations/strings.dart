@@ -50,4 +50,5 @@ class Strings {
   static const String unknownError = "Unknown Error";
   static const String transactionsEmpty = "Transactions is Empty";
   static const String sendMoneyNow = "Send Money Now";
+  static const String oops = "Oopss..";
 }
