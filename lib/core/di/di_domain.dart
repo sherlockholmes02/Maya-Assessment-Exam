@@ -43,6 +43,12 @@ Future<void> diDomainSetup() async {
     ..registerLazySingleton<AddTransactionUseCase>(
       () => AddTransactionUseCase(repository: getIt()),
     )
+    ..registerLazySingleton<LogoutUserUseCase>(
+      () => LogoutUserUseCase(repository: getIt()),
+    )
+    ..registerLazySingleton<DeleteTransactionsUseCase>(
+      () => DeleteTransactionsUseCase(repository: getIt()),
+    )
     //DAOs
     ..registerLazySingleton<TransactionDao>(() => TransactionDao(getIt()))
     ..registerLazySingleton<UserDao>(() => UserDao(getIt()));

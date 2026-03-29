@@ -13,7 +13,7 @@ import 'package:maya_assessment_exam/presentation/transaction_history/bloc/trans
 import 'package:maya_assessment_exam/presentation/transaction_history/bloc/transaction_history_event.dart';
 import 'package:maya_assessment_exam/presentation/transaction_history/bloc/transaction_history_state.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
-import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
+import 'package:maya_assessment_exam/presentation/widgets/app_header/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';
 import 'package:maya_assessment_exam/presentation/widgets/encircled_icon.dart';
 import 'package:maya_assessment_exam/presentation/widgets/primary_button.dart';
@@ -77,7 +77,7 @@ class _TransactionHistoryViewState extends State<TransactionHistoryView> {
                 AppHeader(
                   navigationWidget: IconButton(
                     onPressed: () {
-                      context.pop();
+                      context.pop(true);
                     },
                     icon: Icon(Icons.arrow_back, color: gray),
                   ),

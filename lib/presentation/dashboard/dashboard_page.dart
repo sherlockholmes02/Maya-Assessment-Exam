@@ -7,7 +7,6 @@ import 'package:maya_assessment_exam/core/di/di_core.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
 import 'package:maya_assessment_exam/core/themes/app_colors.dart';
 import 'package:maya_assessment_exam/core/themes/app_dimens.dart';
-import 'package:maya_assessment_exam/domain/entities/transaction/transaction.dart';
 import 'package:maya_assessment_exam/domain/entities/user/user_entity.dart';
 import 'package:maya_assessment_exam/domain/use_cases/transaction_usecases.dart';
 import 'package:maya_assessment_exam/domain/use_cases/users_usecases.dart';
@@ -15,7 +14,7 @@ import 'package:maya_assessment_exam/presentation/dashboard/bloc/dashboard_bloc.
 import 'package:maya_assessment_exam/presentation/dashboard/bloc/dashboard_event.dart';
 import 'package:maya_assessment_exam/presentation/dashboard/bloc/dashboard_state.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_card.dart';
-import 'package:maya_assessment_exam/presentation/widgets/app_header.dart';
+import 'package:maya_assessment_exam/presentation/widgets/app_header/app_header.dart';
 import 'package:maya_assessment_exam/presentation/widgets/app_scaffold.dart';
 import 'package:maya_assessment_exam/presentation/widgets/encircled_icon.dart';
 import 'package:maya_assessment_exam/presentation/widgets/primary_button.dart';
@@ -212,54 +211,23 @@ class _DashboardViewState extends State<DashboardView> {
                   SecondaryButton(
                     leadingIcon: Icons.history,
                     text: Strings.viewTransactions,
-                    onPressed: () {
-                      context.pushNamed(ROUTES.transactionHistory.screenName);
+                    onPressed: () async {
+                      final result = await context.pushNamed(
+                        ROUTES.transactionHistory.screenName,
+                      );
+                      if (result == true) {
+                        // ignore: use_build_context_synchronously
+                        context.read<DashboardBloc>().add(
+                          DashboardDetailsRequested(),
+                        );
+                      }
                     },
                   ),
 
                   Gap(dimension24),
 
                   // Recent Activity
-                  if (state is GetTransactionsFailure ||
-                      state is DashboardDetailsLoading)
-                    SizedBox(
-                      width: double.maxFinite,
-                      child: AppCard(
-                        child: Column(
-                          children: [
-                            if (state is GetTransactionsFailure) ...[
-                              EncircledIcon(
-                                backgroundColor: errorAccent,
-                                icon: Icons.cancel_outlined,
-                                iconColor: errorIconColor,
-                              ),
-                              Gap(dimension24),
-                              Text(
-                                Strings.tryAgain,
-                                style: TextStyle(
-                                  fontSize: dimension32,
-                                  color: white,
-                                ),
-                              ),
-                              Gap(dimension4),
-                              Text(
-                                Strings.unknownError,
-                                style: TextStyle(
-                                  fontSize: dimension16,
-                                  color: gray,
-                                ),
-                              ),
-                            ] else
-                              Center(
-                                child: CircularProgressIndicator(
-                                  color: primaryColorAccent,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    )
-                  else if (state is GetDashboardDetailsSuccess)
+                  if (state is GetDashboardDetailsSuccess)
                     SizedBox(
                       width: double.maxFinite,
                       child: AppCard(
@@ -267,31 +235,42 @@ class _DashboardViewState extends State<DashboardView> {
                           mainAxisSize: MainAxisSize.max,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (state is DashboardDetailsLoading)
+                              Center(
+                                child: CircularProgressIndicator(
+                                  color: primaryColorAccent,
+                                ),
+                              ),
                             Text(
                               Strings.recentActivity,
                               style: TextStyle(color: gray),
                             ),
                             Gap(dimension8),
                             Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      state.transactions[0].activity,
-                                      style: TextStyle(
-                                        color: white,
-                                        fontWeight: FontWeight.bold,
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        state.transactions[0].activity,
+                                        style: TextStyle(
+                                          color: white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
-                                    ),
-                                    Gap(dimension4),
-                                    Text(
-                                      state.transactions[0].date,
-                                      style: TextStyle(color: gray),
-                                    ),
-                                  ],
+                                      Gap(dimension4),
+                                      Text(
+                                        state.transactions[0].date,
+                                        style: TextStyle(color: gray),
+                                      ),
+                                    ],
+                                  ),
                                 ),
+                                Gap(dimension8),
                                 Text(
                                   '₱${state.transactions[0].amount.toStringAsFixed(2)}',
                                   style: TextStyle(

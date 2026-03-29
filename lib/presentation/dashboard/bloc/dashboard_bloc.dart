@@ -39,6 +39,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       emit(GetTransactionsFailure(getLocalTransactionsResult.left.message));
       return;
     }
+
     if (!await InternetConnection().hasInternetAccess) {
       if (userResult.right != null) {
         emit(
