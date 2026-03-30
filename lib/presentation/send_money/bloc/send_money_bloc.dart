@@ -48,6 +48,7 @@ class SendMoneyBloc extends Bloc<SendMoneyEvent, SendMoneyState> {
   ) async {
     emit(SendMoneyLoading());
     try {
+      List<Transaction> transactions = [];
       final user = event.user.copyWith(
         balance: event.user.balance - event.balance,
       );
@@ -60,14 +61,17 @@ class SendMoneyBloc extends Bloc<SendMoneyEvent, SendMoneyState> {
 
       final getTransactionsResult = await getLocalTransactionsUseCase.execute();
 
-      if (getTransactionsResult.isLeft) {
+      if (getTransactionsResult.isLeft &&
+          getTransactionsResult.left.responseCode != 204) {
         emit(SendMoneyFailure(getTransactionsResult.left.message));
         return;
+      } else if (getTransactionsResult.isRight) {
+        transactions = getTransactionsResult.right;
       }
 
       final saveResult = await addTransactionUseCase.execute(
         Transaction(
-          id: getTransactionsResult.right.length + 1,
+          id: transactions.length + 1,
           activity: Strings.moneySent,
           completed: true,
           amount: event.balance,

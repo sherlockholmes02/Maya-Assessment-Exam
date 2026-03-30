@@ -227,7 +227,8 @@ class _DashboardViewState extends State<DashboardView> {
                   Gap(dimension24),
 
                   // Recent Activity
-                  if (state is GetDashboardDetailsSuccess)
+                  if (state is GetDashboardDetailsSuccess &&
+                      state.transactions.isNotEmpty)
                     SizedBox(
                       width: double.maxFinite,
                       child: AppCard(

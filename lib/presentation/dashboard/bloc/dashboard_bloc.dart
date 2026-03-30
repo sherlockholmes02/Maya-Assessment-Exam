@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:intl/intl.dart';
+import 'package:maya_assessment_exam/domain/entities/transaction/transaction.dart';
 import 'package:maya_assessment_exam/domain/use_cases/transaction_usecases.dart';
 import 'package:maya_assessment_exam/domain/use_cases/users_usecases.dart';
 import 'package:maya_assessment_exam/presentation/dashboard/bloc/dashboard_event.dart';
@@ -27,43 +28,29 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
     final userResult = await getUserUseCase.execute();
 
+    List<Transaction> remoteTransactions = [], localTransactions = [];
+
     if (userResult.isLeft) {
       emit(GetUserFailure(userResult.left.message));
       return;
     }
 
+    final getTransactionsResult = await getTransactionsUseCase.execute();
+
+    if (getTransactionsResult.isRight) {
+      remoteTransactions = getTransactionsResult.right;
+    }
+
     final getLocalTransactionsResult = await getLocalTransactionsUseCase
         .execute();
 
-    if (getLocalTransactionsResult.isLeft) {
-      emit(GetTransactionsFailure(getLocalTransactionsResult.left.message));
-      return;
-    }
-
-    if (!await InternetConnection().hasInternetAccess) {
-      if (userResult.right != null) {
-        emit(
-          GetDashboardDetailsSuccess(
-            user: userResult.right!,
-            transactions: getLocalTransactionsResult.right,
-          ),
-        );
-      }
-      return;
-    }
-
-    final getTransactionsResult = await getTransactionsUseCase.execute();
-
-    if (getTransactionsResult.isLeft) {
-      emit(GetTransactionsFailure(getTransactionsResult.left.message));
-      return;
+    if (getLocalTransactionsResult.isRight) {
+      localTransactions = getLocalTransactionsResult.right;
     }
 
     final map = {
-      for (var transaction in getLocalTransactionsResult.right)
-        transaction.id: transaction,
-      for (var transaction in getTransactionsResult.right)
-        transaction.id: transaction,
+      for (var transaction in localTransactions) transaction.id: transaction,
+      for (var transaction in remoteTransactions) transaction.id: transaction,
     };
 
     if (userResult.right != null) {

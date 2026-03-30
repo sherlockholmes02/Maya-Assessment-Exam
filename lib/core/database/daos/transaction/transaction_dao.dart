@@ -12,7 +12,8 @@ class TransactionDao extends DatabaseAccessor<AppDatabase>
   Future<void> insert(Transaction transaction) {
     return into(transactionsTable).insert(
       TransactionsTableCompanion(
-        id: Value(transaction.id),
+        // Potential future bug. Should have syncing with new id in back end
+        id: Value(20000 + transaction.id),
         activity: Value(transaction.activity),
         completed: Value(transaction.completed),
         amount: Value(transaction.amount),
