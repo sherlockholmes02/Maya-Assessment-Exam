@@ -9,11 +9,13 @@ class TransactionHistoryBloc
   final GetTransactionsUseCase getTransactionsUseCase;
   final SaveTransactionsUseCase saveTransactionsUseCase;
   final GetLocalTransactionsUseCase getLocalTransactionsUseCase;
+  final InternetConnection internetConnection;
 
   TransactionHistoryBloc({
     required this.getTransactionsUseCase,
     required this.saveTransactionsUseCase,
     required this.getLocalTransactionsUseCase,
+    required this.internetConnection,
   }) : super(TransactionHistoryInitial()) {
     on<GetTransactionHistoryRequested>(_getTransactions);
   }
@@ -24,7 +26,7 @@ class TransactionHistoryBloc
   ) async {
     emit(TransactionHistoryLoading());
     try {
-      if (await InternetConnection().hasInternetAccess) {
+      if (await internetConnection.hasInternetAccess) {
         // Remote fetching of transaction list
         final transactionsResult = await getTransactionsUseCase.execute();
 

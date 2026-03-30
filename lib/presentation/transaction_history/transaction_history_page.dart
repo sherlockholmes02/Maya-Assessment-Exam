@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:maya_assessment_exam/core/config/app_routes.dart';
 import 'package:maya_assessment_exam/core/di/di_core.dart';
 import 'package:maya_assessment_exam/core/localizations/strings.dart';
@@ -29,6 +30,7 @@ class TransactionHistoryPage extends StatelessWidget {
         getTransactionsUseCase: getIt<GetTransactionsUseCase>(),
         saveTransactionsUseCase: getIt<SaveTransactionsUseCase>(),
         getLocalTransactionsUseCase: getIt<GetLocalTransactionsUseCase>(),
+        internetConnection: getIt<InternetConnection>(),
       ),
       child: TransactionHistoryView(),
     );
