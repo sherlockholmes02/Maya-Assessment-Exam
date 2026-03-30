@@ -54,8 +54,6 @@ void main() {
     expect(find.text(Strings.signInToYourAccount), findsOneWidget);
     expect(find.widgetWithText(AppTextField, Strings.username), findsOneWidget);
     expect(find.widgetWithText(AppTextField, Strings.password), findsOneWidget);
-    final signInButton = find.widgetWithText(PrimaryButton, Strings.signIn);
-    await tester.tap(signInButton);
-    // expect(find.text(Strings.username), findsOneWidget);
+    expect(find.widgetWithText(PrimaryButton, Strings.signIn), findsOneWidget);
   });
 }
