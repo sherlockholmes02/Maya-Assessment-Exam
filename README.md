@@ -161,10 +161,8 @@ Testing tools used:
 
 Below is a demo of the application showcasing the main features:
 
-```id="g1v9ka"
-[Maya Assessment Demo](https://github.com/user-attachments/assets/675a6c80-16e5-4ed5-9909-a13eb53348ad)
+![Maya Assessment Demo](https://github.com/user-attachments/assets/675a6c80-16e5-4ed5-9909-a13eb53348ad)
 )
-```
 
 ---
 
