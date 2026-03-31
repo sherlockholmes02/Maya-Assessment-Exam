@@ -34,6 +34,8 @@ class SendMoneyBloc extends Bloc<SendMoneyEvent, SendMoneyState> {
         (user) {
           if (user != null) {
             emit(GetUserSuccess(user: user));
+          } else {
+            emit(GetUserFailure(Strings.unknownError));
           }
         },
       );
